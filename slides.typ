@@ -22,8 +22,8 @@
     = Julia for HPC
     == Cédric Simal
     #link("cedric.simal@unamur.be")
-    == CéCI Training Sessions
-    20/11/2023
+    == CÉCI Training Sessions
+    20/11/2024
 ]
 
 #centered-slide[

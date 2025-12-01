@@ -31,7 +31,7 @@ function makesim(d::Dict)
     return fulld
 end
 
-for (i,d) in enumerate(dicts)
+for d in dicts
     f = makesim(d)
     wsave(datadir("simulations", savename(d, "jld2")), f)
 end
