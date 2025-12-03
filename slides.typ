@@ -22,22 +22,22 @@
     = Julia for HPC
     == Cédric Simal
     #link("cedric.simal@unamur.be")
-    == CéCI Training Sessions
-    20/11/2023
+    == CÉCI Training Sessions
+    04/12/2025
 ]
 
 #centered-slide[
 == Science Anniversaries of today
 #side-by-side[
-    #image("images/Zarya.jpeg", height: 70%)
-    #text(size: 0.7em, [Zarya Launch (1998)])
+    #image("images/Galvani.jpeg", height: 70%)
+    #text(size: 0.7em, [Death of L. Galvani (1798)])
 ][
-    #image("images/Hubble.jpeg", height: 70%)
-    #text(size: 0.7em, [Birth of Edwin Hubble (1889)])
+    #image("images/Sturgeon.jpeg", height: 60%)
+    #text(size: 0.7em, [Death of W. Sturgeon (1850)])
     
 ][
-    #image("images/Mandelbrot.jpeg", height: 70%)
-    #text([Birth of Benoit Mandelbrot (1924)], size: 0.7em)
+    #image("images/Benford.jpeg", height: 70%)
+    #text([Death of F. Benford (1948)], size: 0.7em)
 ]
 
 #place(bottom + left, 
@@ -55,6 +55,7 @@ text(size: 0.7em, [image source: Wikipedia]))
 + Interop with other languages
 + Parallelism in the Standard library
 + Packages for HPC
++ [Code walkthrough]
 ][
 #set align(center)
 Follow along!
@@ -68,6 +69,13 @@ Follow along!
 
 #focus-slide[
 = Recap on Multiple Dispatch
+]
+
+#slide[
+== JIT compiling
+
+#set align(center)
+#image("images/jit.png", height: 80%)
 ]
 
 #slide[
@@ -214,6 +222,8 @@ using PProf
 #slide[
 == General Tips
 
+#v(1em)
+
 - Put everything in functions
 - Pre-allocate arrays, use in-place functions
 - Global variables are evil. Use ```jl const```
@@ -316,7 +326,6 @@ sentence = Py(" ").join(words)
 pyconvert(String, sentence)
 ```
 
-See also `PyCall.jl`
 ][
 ```jl
 using Rcall
@@ -462,7 +471,7 @@ julia -p <n> -L file1.jl -L file2.jl main.jl
 ```jl
 count = 0
 for i in 1:n
-    count += (norm(rand(2)) < 1.0)
+    count += Int(norm(rand(2)) < 1.0)
 end
 ```
 Distributed (map)reduce
@@ -671,9 +680,10 @@ end
 #slide[
 == Honorable mentions
 
-- `MPI.jl`
+- #link("https://juliaparallel.org/MPI.jl/stable/")[`MPI.jl`] MPI interface
 - `ClusterManagers.jl` Running slurm jobs directly from Julia
-- `DrWatson.jl` Setting up scientific projects
+- #link("https://juliadynamics.github.io/DrWatson.jl/dev/")[`DrWatson.jl`] Setting up and managing scientific projects
 - `libblastrampoline` Switch the BLAS/LAPACK backend dynamically at runtime
+- #link("https://github.com/EnzymeAD/Reactant.jl")[`Reactant.jl`] Compile Julia programs with XLA
 
 ]
